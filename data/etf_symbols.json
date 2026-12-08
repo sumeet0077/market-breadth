@@ -1,6 +1,6 @@
 {
   "description": "NSE Active and Historical Exchange Traded Funds (ETFs) and Exclusion Registry",
-  "count": 535,
+  "count": 536,
   "re_pattern": "-RE.*",
   "etf_symbols": [
     "ABGSEC",
@@ -243,6 +243,7 @@
     "ITIETF",
     "IVALUE",
     "IVZBANKNF",
+    "IVZBSEBK10",
     "IVZINGOLD",
     "IVZINNIFTY",
     "IVZSENSEX",
