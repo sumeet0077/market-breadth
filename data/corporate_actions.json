@@ -565,5 +565,19 @@
     "action": "BONUS",
     "ratio": 2.0,
     "description": "1:1 Bonus Issue (NSE Circular: Bonus 1:1)"
+  },
+  {
+    "symbol": "KAPSTON",
+    "ex_date": "2026-12-10",
+    "action": "SPLIT",
+    "ratio": 5.0,
+    "description": "5:1 Stock Split (NSE Circular: Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share)"
+  },
+  {
+    "symbol": "SPAL",
+    "ex_date": "2026-12-10",
+    "action": "SPLIT",
+    "ratio": 5.0,
+    "description": "5:1 Stock Split (NSE Circular: Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share)"
   }
 ]
