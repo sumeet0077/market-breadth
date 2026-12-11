@@ -579,5 +579,12 @@
     "action": "SPLIT",
     "ratio": 5.0,
     "description": "5:1 Stock Split (NSE Circular: Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share)"
+  },
+  {
+    "symbol": "TIERAMET",
+    "ex_date": "2026-12-11",
+    "action": "SPLIT",
+    "ratio": 1.3898,
+    "description": "Demerger / Reorganization (auto-detected)"
   }
 ]
