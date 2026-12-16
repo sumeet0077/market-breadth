@@ -1,6 +1,6 @@
 {
   "description": "NSE Active and Historical Exchange Traded Funds (ETFs) and Exclusion Registry",
-  "count": 536,
+  "count": 539,
   "re_pattern": "-RE.*",
   "etf_symbols": [
     "ABGSEC",
@@ -48,6 +48,7 @@
     "BBNPPGOLD",
     "BFSI",
     "BHARATIWIN",
+    "BIRLALIQID",
     "BIRLATOTAL",
     "BNKETFAXIS",
     "BSE500IETF",
@@ -346,6 +347,7 @@
     "MOMENTUM50",
     "MOMETAL",
     "MOMGF",
+    "MOMID100",
     "MOMIDMTM",
     "MOMMIDCAP",
     "MOMNC",
@@ -353,6 +355,7 @@
     "MON100",
     "MON50EQUAL",
     "MONEXT50",
+    "MONIFTY",
     "MONIFTY100",
     "MONIFTY500",
     "MONQ50",
