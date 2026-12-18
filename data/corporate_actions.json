@@ -586,5 +586,12 @@
     "action": "SPLIT",
     "ratio": 1.3898,
     "description": "Demerger / Reorganization (auto-detected)"
+  },
+  {
+    "symbol": "CHOICEIN",
+    "ex_date": "2026-12-18",
+    "action": "BONUS",
+    "ratio": 2.0,
+    "description": "1:1 Bonus Issue (NSE Circular: Bonus 1:1)"
   }
 ]
