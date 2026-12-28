@@ -593,5 +593,19 @@
     "action": "BONUS",
     "ratio": 2.0,
     "description": "1:1 Bonus Issue (NSE Circular: Bonus 1:1)"
+  },
+  {
+    "symbol": "BOSCHLTD",
+    "ex_date": "2026-12-23",
+    "action": "SPLIT",
+    "ratio": 20.0,
+    "description": "1:5 Stock Split & 3:1 Bonus Issue (20:1 Effective Factor)"
+  },
+  {
+    "symbol": "SBCL",
+    "ex_date": "2026-12-24",
+    "action": "BONUS",
+    "ratio": 3.0,
+    "description": "2:1 Bonus Issue (auto-detected)"
   }
 ]

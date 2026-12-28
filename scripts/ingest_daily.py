@@ -273,7 +273,14 @@ def detect_and_register_corporate_actions(con, local_master="data/parquet/master
                 
             # If official action confirms Split or Bonus, verify price consistency
             if any(t in subj_upper for t in ['SPLIT', 'SUB-DIVISION', 'SUB DIVISION', 'BONUS']):
-                if 0.07 <= r <= 0.13 and 0.07 <= r_open <= 0.15 and r_high <= 0.20:
+                is_combined_split_bonus = (
+                    any(t in subj_upper for t in ['SPLIT', 'SUB-DIVISION', 'SUB DIVISION'])
+                    and 'BONUS' in subj_upper
+                )
+                act_label = "BONUS" if ("BONUS" in subj_upper and not is_combined_split_bonus and "SPLIT" not in subj_upper and "SUB" not in subj_upper) else "SPLIT"
+                if 0.035 <= r <= 0.075 and 0.035 <= r_open <= 0.080 and r_high <= 0.12:
+                    action_type, ratio, desc = act_label, 20.0, f"20:1 Stock Split / Bonus (NSE Circular: {official_subj})"
+                elif 0.07 <= r <= 0.13 and 0.07 <= r_open <= 0.15 and r_high <= 0.20:
                     action_type, ratio, desc = "SPLIT", 10.0, f"10:1 Stock Split (NSE Circular: {official_subj})"
                 elif 0.17 <= r <= 0.23 and 0.17 <= r_open <= 0.25 and r_high <= 0.35:
                     action_type, ratio, desc = "SPLIT", 5.0, f"5:1 Stock Split (NSE Circular: {official_subj})"
@@ -289,6 +296,10 @@ def detect_and_register_corporate_actions(con, local_master="data/parquet/master
                     action_type, ratio, desc = act, 2.0, desc_str
                 elif 0.63 <= r <= 0.70 and 0.63 <= r_open <= 0.70 and r_high <= 0.75:
                     action_type, ratio, desc = "BONUS", 1.5, f"1:2 Bonus Issue (NSE Circular: {official_subj})"
+                elif is_combined_split_bonus and r_open <= 0.75 and r_high <= 0.80 and intra_vol <= 0.25 and open_c > 0:
+                    implied_ratio = round(prev_c / open_c, 4)
+                    if implied_ratio > 1.25:
+                        action_type, ratio, desc = "SPLIT", implied_ratio, f"Combined Split & Bonus (NSE Circular: {official_subj})"
             elif any(t in subj_upper for t in ['DEMERGER', 'ARRANGEMENT', 'SPIN-OFF', 'SPIN OFF', 'CAPITAL REDUCTION']):
                 if r_open <= 0.75 and r_high <= 0.80 and intra_vol <= 0.25 and open_c > 0:
                     demerger_ratio = round(prev_c / open_c, 4)
@@ -297,11 +308,14 @@ def detect_and_register_corporate_actions(con, local_master="data/parquet/master
         
         # Gate 2: Local Multi-Gate Heuristic (Triple Fingerprint) if not already classified by official circular
         if not action_type:
+            # 20:1 Combined Split + Bonus (ratio 20.0, expected 0.05)
+            if 0.038 <= r <= 0.068 and 0.038 <= r_open <= 0.068 and r_high <= 0.10 and intra_vol <= 0.25:
+                action_type, ratio, desc = "SPLIT", 20.0, "20:1 Stock Split / Bonus (auto-detected)"
             # 10:1 Stock Split (ratio 10.0, expected 0.10)
-            if 0.07 <= r <= 0.13 and 0.07 <= r_open <= 0.13 and r_high <= 0.18 and intra_vol <= 0.15:
+            elif 0.07 <= r <= 0.13 and 0.07 <= r_open <= 0.13 and r_high <= 0.18 and intra_vol <= 0.20:
                 action_type, ratio, desc = "SPLIT", 10.0, "10:1 Stock Split (auto-detected)"
             # 5:1 Stock Split (ratio 5.0, expected 0.20)
-            elif 0.16 <= r <= 0.24 and 0.16 <= r_open <= 0.24 and r_high <= 0.32 and intra_vol <= 0.15:
+            elif 0.16 <= r <= 0.24 and 0.16 <= r_open <= 0.24 and r_high <= 0.32 and intra_vol <= 0.18:
                 action_type, ratio, desc = "SPLIT", 5.0, "5:1 Stock Split (auto-detected)"
             # 4:1 Stock Split (ratio 4.0, expected 0.25)
             elif 0.21 <= r <= 0.29 and 0.21 <= r_open <= 0.29 and r_high <= 0.36 and intra_vol <= 0.15:
@@ -322,9 +336,9 @@ def detect_and_register_corporate_actions(con, local_master="data/parquet/master
                   r_high <= 0.72):
                 action_type, ratio, desc = "BONUS", 1.5, "1:2 Bonus Issue (auto-detected)"
             # Non-standard / Demerger Corporate Action (exchange base price adjusted pre-open):
-            elif (0.05 <= r_open <= 0.72 and 
+            elif (0.02 <= r_open <= 0.72 and 
                   r_high <= 0.75 and 
-                  intra_vol <= 0.15 and 
+                  (intra_vol <= 0.15 or (r_open <= 0.25 and r_high <= 0.35 and intra_vol <= 0.25)) and 
                   open_c > 0):
                 calc_ratio = round(prev_c / open_c, 4)
                 if calc_ratio >= 1.35:
